@@ -33,7 +33,7 @@ seginit(void)
 // that corresponds to virtual address va.  If alloc!=0,
 // create any required page table pages.
 static pte_t *
-walkpgdir(pde_t *pgdir, const void *va, int alloc)
+walkpgdir(pde_t *pgdir, const void *va, int alloc) // alloc == 1 crear // alloc == 0 -> NULL 
 {
   pde_t *pde;
   pte_t *pgtab;
@@ -118,10 +118,10 @@ static struct kmap {
 pde_t*
 setupkvm(void)
 {
-  pde_t *pgdir;
+  pde_t *pgdir; //primer nivel de pagina 
   struct kmap *k;
 
-  if((pgdir = (pde_t*)kalloc()) == 0)
+  if((pgdir = (pde_t*)kalloc()) == 0) // Direcciones virtuales ptr // direcciones fisica uint_64 
     return 0;
   memset(pgdir, 0, PGSIZE);
   if (P2V(PHYSTOP) > (void*)DEVSPACE)
@@ -198,7 +198,7 @@ int
 loaduvm(pde_t *pgdir, char *addr, struct inode *ip, uint offset, uint sz)
 {
   uint i, pa, n;
-  pte_t *pte;
+  pte_t *pte; //segundo nivel 
 
   if((uint) addr % PGSIZE != 0)
     panic("loaduvm: addr must be page aligned");

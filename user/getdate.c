@@ -10,10 +10,10 @@ main (int argc, char *argv [])
   if (date(&r))
   {
     printf(2, "date failed\n");
-    exit();
+    exit(0);
   }
 
     printf(1, "%d/%d/%d  %d:%d:%d\n",r.day,r.month,r.year,r.hour,r.minute,r.second);
   // Pon aquÃ­ tu cÃ³digo para imprimir la fecha en el formato que desees
-  exit();
+  exit(0);
 }

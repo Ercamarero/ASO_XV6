@@ -13,6 +13,7 @@ UPROGS=\
 	sh\
 	stressfs\
 	testdup2\
+	testexitwait\
 	usertests\
 	wc\
 	zombie\
